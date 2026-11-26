@@ -69,7 +69,7 @@ export default function SearchScreen({
 
       <FlatList
         data={results}
-        keyExtractor={(item) => item.name}
+        keyExtractor={(item) => String(item.id)}
         renderItem={({ item }) => (
           <CityCard
             city={item}

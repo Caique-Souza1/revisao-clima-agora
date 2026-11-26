@@ -11,7 +11,7 @@ export function formatTemperature(
   celsius: number,
   unit: TemperatureUnit,
 ): string {
-  const value = unit === "F" ? celsius * (9 / 5 + 32) : celsius;
+  const value = unit === "F" ? celsius * (9 / 5) + 32 : celsius;
   return `${Math.round(value)}°`;
 }
 
@@ -33,5 +33,25 @@ export function formatDate(iso: string): string {
 // Turns a weather code from the API into a label and an emoji (table in orientacoes.md).
 // TODO Questão 09: implement this function.
 export function weatherInfo(code: number): WeatherInfo {
-  return { label: "Indefinido", emoji: "🌡️" };
+  if (code === 0) {
+    return { label: "Céu limpo", emoji: "☀️" };
+  } else if (code === 1) {
+    return { label: "Poucas nuvens", emoji: "🌤️" };
+  } else if (code === 2) {
+    return { label: "Parcialmente nublado", emoji: "⛅" };
+  } else if (code === 3) {
+    return { label: "Nublado", emoji: "☁️" };
+  } else if (code >= 45 && code <= 48) {
+    return { label: "Neblina", emoji: "🌫️" };
+  } else if (code >= 51 && code <= 57) {
+    return { label: "Garoa", emoji: "🌦️" };
+  } else if (code >= 61 && code <= 67) {
+    return { label: "Chuva", emoji: "🌧️" };
+  } else if (code >= 80 && code <= 82) {
+    return { label: "Pancadas de chuva", emoji: "🌦️" };
+  } else if (code >= 95 && code <= 99) {
+    return { label: "Trovoada", emoji: "⛈️" };
+  
+  } else
+    return { label: "Indefinido", emoji: "🌡️" };
 }

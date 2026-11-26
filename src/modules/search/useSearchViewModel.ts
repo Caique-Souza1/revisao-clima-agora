@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { searchCities, type City } from "../../api";
+import { searchCities, type City } from "../../api"
 
 const DEBOUNCE_MS = 500;
 
@@ -22,7 +22,7 @@ export function useSearchViewModel() {
 
     setLoading(true);
 
-    setTimeout(async () => {
+    const timeoutId = setTimeout(async () => {
       try {
         const cities = await searchCities(text);
         setResults(cities);
@@ -34,6 +34,7 @@ export function useSearchViewModel() {
         setLoading(false);
       }
     }, DEBOUNCE_MS);
+    return () => clearTimeout(timeoutId);
   }, [query]);
 
   return { query, setQuery, results, loading, error, hasSearched };

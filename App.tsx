@@ -18,13 +18,14 @@ export default function App() {
   }
 
   function toggleFavorite(city: City) {
-    const index = favorites.findIndex((c) => c.id === city.id);
+    setFavorites((prev => {
+      const index = prev.findIndex((c) => c.id === city.id);
     if (index >= 0) {
-      favorites.splice(index, 1);
+      return prev.filter((c)=> c.id !== city.id);
     } else {
-      favorites.push(city);
+      return [...prev, city];
     }
-    setFavorites(favorites);
+    }));
   }
 
   const showSearch = !selectedCity && tab === "search";
