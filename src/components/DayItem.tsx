@@ -16,7 +16,6 @@ type Props = {
   weekMax: number;
 };
 
-// TODO Questão 08: implement this component.
 export default function DayItem({
   day,
   unit,

@@ -31,7 +31,6 @@ export function formatDate(iso: string): string {
 }
 
 // Turns a weather code from the API into a label and an emoji (table in orientacoes.md).
-// TODO Questão 09: implement this function.
 export function weatherInfo(code: number): WeatherInfo {
   if (code === 0) {
     return { label: "Céu limpo", emoji: "☀️" };
@@ -41,7 +40,7 @@ export function weatherInfo(code: number): WeatherInfo {
     return { label: "Parcialmente nublado", emoji: "⛅" };
   } else if (code === 3) {
     return { label: "Nublado", emoji: "☁️" };
-  } else if (code >= 45 && code <= 48) {
+  } else if (code === 45 || code === 48) {
     return { label: "Neblina", emoji: "🌫️" };
   } else if (code >= 51 && code <= 57) {
     return { label: "Garoa", emoji: "🌦️" };

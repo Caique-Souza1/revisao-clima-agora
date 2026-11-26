@@ -90,7 +90,6 @@ export async function searchCities(query: string): Promise<City[]> {
   return data.results ?? [];
 }
 
-// TODO Questão 07: fill "days" using data.daily.
 function toForecast(data: ForecastResponse): Forecast {
   return {
     current: {
